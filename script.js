@@ -8,9 +8,9 @@ const operatorsBtn = document.querySelectorAll(".operator");
 const equalBtn = document.querySelector(".equal");
 const clearBtn = document.querySelector(".clear");
 
-let currentInput
-let firstnumber
-let operator
+let firstNumber = "";
+let secondNumber = "";
+let operator = "";
 
 // function section:
 const add = function (num1, num2) {
@@ -42,9 +42,24 @@ operatorsBtn.forEach(operatorBtn => {
 
     operatorBtn.addEventListener("click", () => {
 
-    operator = operatorBtn.textContent;
+        operator = operatorBtn.textContent;
+
+        firstNumber = display.textContent;
     
-    
+        display.textContent = "";
 
     });
+});
+
+equalBtn.addEventListener("click", () => {
+
+    secondNumber = display.textContent;
+
+    Number(firstNumber);
+    Number(secondNumber);
+
+    if (operator == "+") {
+        display.textContent = add(firstNumber, secondNumber);
+    }
+
 });
