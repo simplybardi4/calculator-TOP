@@ -42,21 +42,25 @@ operatorsBtn.forEach(operatorBtn => {
 
     operatorBtn.addEventListener("click", () => {
 
-        if (operator == true) {
+        if (operator && display) {
 
             secondNumber = display.textContent;
             if (operator === "+") {
                 display.textContent = add(firstNumber, secondNumber);
-                return display;
+                operator = "";
+                
             } else if (operator === "-") {
                 display.textContent = subtract(firstNumber, secondNumber);
-                return display;
+                operator = "";
+                
             } else if (operator === "x") {
                 display.textContent = multiply(firstNumber, secondNumber);
-                return display;
+                operator = "";
+                
             } else if (operator === "/") {
                 display.textContent = divide(firstNumber, secondNumber);
-                return display;
+                operator = "";
+                
             }
         }
 
