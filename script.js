@@ -8,30 +8,41 @@ const operatorsBtn = document.querySelectorAll(".operator");
 const equalBtn = document.querySelector(".equal");
 const clearBtn = document.querySelector(".clear");
 
+// Variables:
 let firstNumber = "";
 let secondNumber = "";
 let operator = "";
+let shouldClearDisplsy = false;
 
 // function section:
-const add = function (num1, num2) {
-    return Number(num1) + Number(num2);
+function calculation(num1, op, num2) {
+    if (op === "+") {
+        return add(num1, num2);
+    } else if (op === "-") {
+        return subtract(num1, num2);
+    } else if (op === "x") {
+        return multiply(num1, num2);
+    } else if (op === "/") {
+        return divide(num1, num2);
+    }
 };
 
-const subtract = function (num1, num2) {
-    return Number(num1) - Number(num2);
-};
+const add = (num1, num2) => Number(num1) + Number(num2);
+const subtract = (num1, num2) => Number(num1) - Number(num2);
+const multiply = (num1, num2) => Number(num1) * Number(num2);
+const divide = (num1, num2) => Number(num1) / Number(num2);
 
-const multiply = function (num1, num2) {
-    return Number(num1) * Number(num2);
-};
-
-const divide = function (num1, num2) {
-    return Number(num1) / Number(num2);
-};
-
+// eventListeners:
 numbersBtn.forEach(numberBtn => {
     
     numberBtn.addEventListener("click", () => {
+
+        if (shouldClearDisplsy) {
+
+            display.textContent = "";
+
+            shouldClearDisplsy = false;
+        }
     
         display.textContent += numberBtn.textContent;
 
@@ -42,25 +53,18 @@ operatorsBtn.forEach(operatorBtn => {
 
     operatorBtn.addEventListener("click", () => {
 
-        if (operator && display) {
+        if (operator) {
+            if (display === "") {
 
-            secondNumber = display.textContent;
-            if (operator === "+") {
-                display.textContent = add(firstNumber, secondNumber);
-                operator = "";
-                
-            } else if (operator === "-") {
-                display.textContent = subtract(firstNumber, secondNumber);
-                operator = "";
-                
-            } else if (operator === "x") {
-                display.textContent = multiply(firstNumber, secondNumber);
-                operator = "";
-                
-            } else if (operator === "/") {
-                display.textContent = divide(firstNumber, secondNumber);
-                operator = "";
-                
+                operator = operatorBtn.textContent;
+
+            } else {
+
+                secondNumber = display.textContent;
+
+                display.textContent = calculation(firstNumber, operator, secondNumber);
+
+                shouldClearDisplsy = true;
             }
         }
 
@@ -68,7 +72,7 @@ operatorsBtn.forEach(operatorBtn => {
 
         firstNumber = display.textContent;
     
-        display.textContent = "";
+        shouldClearDisplsy = true;
 
     });
 });
@@ -77,17 +81,10 @@ equalBtn.addEventListener("click", () => {
 
     secondNumber = display.textContent;
 
-    if (operator === "+") {
-        display.textContent = add(firstNumber, secondNumber);
-    } else if (operator === "-") {
-        display.textContent = subtract(firstNumber, secondNumber);
-    } else if (operator === "x") {
-        display.textContent = multiply(firstNumber, secondNumber);
-    } else if (operator === "/") {
-        display.textContent = divide(firstNumber, secondNumber);
-    }
+    display.textContent = calculation(firstNumber, operator, secondNumber);
 
 });
+
 
 clearBtn.addEventListener("click", () => {
 
