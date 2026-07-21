@@ -27,6 +27,14 @@ function calculation(num1, op, num2) {
     }
 };
 
+function clearAll() {
+    display.textContent = "";
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    shouldClearDisplsy = false;
+};
+
 const add = (num1, num2) => Number(num1) + Number(num2);
 const subtract = (num1, num2) => Number(num1) - Number(num2);
 const multiply = (num1, num2) => Number(num1) * Number(num2);
@@ -43,6 +51,10 @@ numbersBtn.forEach(numberBtn => {
 
             shouldClearDisplsy = false;
         }
+
+        if (firstNumber && secondNumber && operator) {
+            clearAll();
+        }
     
         display.textContent += numberBtn.textContent;
 
@@ -54,7 +66,7 @@ operatorsBtn.forEach(operatorBtn => {
     operatorBtn.addEventListener("click", () => {
 
         if (operator) {
-            if (display === "") {
+            if (shouldClearDisplsy == true) {
 
                 operator = operatorBtn.textContent;
 
@@ -62,9 +74,17 @@ operatorsBtn.forEach(operatorBtn => {
 
                 secondNumber = display.textContent;
 
-                display.textContent = calculation(firstNumber, operator, secondNumber);
+                if (operator == "/" && secondNumber == "0") {
 
-                shouldClearDisplsy = true;
+                    alert("You can't divide any number to zero!");
+                    clearAll();
+                    return;
+
+                } else {
+                    display.textContent = calculation(firstNumber, operator, secondNumber);
+
+                    shouldClearDisplsy = true;
+                }
             }
         }
 
@@ -79,18 +99,25 @@ operatorsBtn.forEach(operatorBtn => {
 
 equalBtn.addEventListener("click", () => {
 
-    secondNumber = display.textContent;
+    if (shouldClearDisplsy == false) {
 
-    display.textContent = calculation(firstNumber, operator, secondNumber);
+        secondNumber = display.textContent;
 
+        if (operator == "/" && secondNumber == "0") {
+
+            alert("You can't divide any number to zero!");
+
+            clearAll();
+
+            return;
+
+        }
+
+        display.textContent = calculation(firstNumber, operator, secondNumber);
+    }
 });
 
 
 clearBtn.addEventListener("click", () => {
-
-    display.textContent = "";
-    firstNumber = "";
-    secondNumber = "";
-    operator = "";
-
+    clearAll();
 });
