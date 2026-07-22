@@ -1,12 +1,40 @@
+#calculator {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+
+}
+
 #display {
 
-    width: 150px;
+    width: 120px;
     height: 30px;
 
     border: 5px;
     border-radius: 10px;
 
-    background-color: black;
-    color: aliceblue;
+    margin-bottom: 5px;
+
+    background-color: gainsboro;
+    color: black;
 
 }
+
+#buttons {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background-color: blueviolet;
+
+    gap: 5px;
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+}
+
+
